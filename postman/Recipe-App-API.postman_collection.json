@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "recipe-app-collection",
+    "name": "Recipe App API",
+    "description": "Complete API collection for the RecipeShare application. Test all endpoints for managing recipes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "recipe-app"
+  },
+  "item": [
+    {
+      "name": "Recipes",
+      "item": [
+        {
+          "name": "Get All Recipes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            },
+            "description": "Fetch all recipes from the database"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recipe by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "1"
+              ]
+            },
+            "description": "Fetch a specific recipe by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Recipe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Vegetable Stir Fry\",\n  \"description\": \"Quick and healthy vegetable stir fry with garlic and ginger\",\n  \"cookTime\": 15,\n  \"servings\": 2,\n  \"difficulty\": \"Easy\",\n  \"ingredients\": [\n    \"2 cups mixed vegetables\",\n    \"3 cloves garlic, minced\",\n    \"1 tablespoon ginger, minced\",\n    \"2 tablespoons soy sauce\",\n    \"1 tablespoon sesame oil\",\n    \"2 tablespoons vegetable oil\"\n  ],\n  \"instructions\": [\n    \"Heat oil in a wok or large pan over high heat\",\n    \"Add garlic and ginger, stir fry for 30 seconds\",\n    \"Add vegetables and stir fry for 5-7 minutes\",\n    \"Add soy sauce and toss to coat\",\n    \"Drizzle with sesame oil and serve\"\n  ],\n  \"tags\": [\n    \"Vegetarian\",\n    \"Quick\",\n    \"Healthy\",\n    \"Asian\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            },
+            "description": "Create a new recipe. Returns the created recipe with auto-generated ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Recipe",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Spaghetti Carbonara\",\n  \"description\": \"Classic Italian pasta with a creamy twist\",\n  \"cookTime\": 25,\n  \"servings\": 6,\n  \"difficulty\": \"Medium\",\n  \"ingredients\": [\n    \"500g spaghetti\",\n    \"250g pancetta\",\n    \"6 eggs\",\n    \"150g Pecorino Romano\"\n  ],\n  \"instructions\": [\n    \"Boil pasta\",\n    \"Prepare sauce\",\n    \"Combine and serve\"\n  ],\n  \"tags\": [\n    \"Italian\",\n    \"Pasta\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recipes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "1"
+              ]
+            },
+            "description": "Update an existing recipe by ID. Send only the fields you want to update."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Recipe",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recipes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "1"
+              ]
+            },
+            "description": "Delete a recipe by ID"
+          },
+          "response": []
+        }
+      ],
+      "description": "CRUD operations for recipes"
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Search Recipes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/search?q=pasta",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "pasta",
+                  "description": "Search query term"
+                }
+              ]
+            },
+            "description": "Search recipes by title, description, or tags. Provide search query in 'q' parameter."
+          },
+          "response": []
+        },
+        {
+          "name": "Search - Pizza",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/search?q=pizza",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "pizza"
+                }
+              ]
+            },
+            "description": "Example search for pizza recipes"
+          },
+          "response": []
+        },
+        {
+          "name": "Search - Vegetarian",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/search?q=vegetarian",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "vegetarian"
+                }
+              ]
+            },
+            "description": "Example search for vegetarian recipes"
+          },
+          "response": []
+        }
+      ],
+      "description": "Search operations for recipes"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string",
+      "description": "Base URL for the Recipe App API"
+    }
+  ]
+}

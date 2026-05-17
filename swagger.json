@@ -1,0 +1,627 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Recipe App API",
+    "description": "A modern recipe-sharing web application API with full CRUD operations and search functionality",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Recipe App Support",
+      "url": "https://github.com/your-repo"
+    },
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Development server"
+    },
+    {
+      "url": "https://api.example.com",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/api/recipes": {
+      "get": {
+        "tags": ["Recipes"],
+        "summary": "Get all recipes",
+        "description": "Retrieve a list of all recipes in the database",
+        "operationId": "getAllRecipes",
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved all recipes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeListResponse"
+                },
+                "example": {
+                  "success": true,
+                  "statusCode": 200,
+                  "message": "Recipes retrieved successfully",
+                  "data": [
+                    {
+                      "id": 1,
+                      "title": "Classic Spaghetti Carbonara",
+                      "description": "A traditional Italian pasta dish with creamy sauce",
+                      "cookTime": 20,
+                      "servings": 4,
+                      "difficulty": "Easy",
+                      "ingredients": ["400g spaghetti", "200g pancetta"],
+                      "instructions": ["Bring water to boil", "Cook pasta"],
+                      "tags": ["Italian", "Pasta"],
+                      "createdAt": "2024-01-15T10:30:00.000Z"
+                    }
+                  ],
+                  "timestamp": "2024-01-15T10:30:00.000Z"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Recipes"],
+        "summary": "Create a new recipe",
+        "description": "Add a new recipe to the database",
+        "operationId": "createRecipe",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecipeInput"
+              },
+              "example": {
+                "title": "Vegetable Stir Fry",
+                "description": "Quick and healthy vegetable stir fry",
+                "cookTime": 15,
+                "servings": 2,
+                "difficulty": "Easy",
+                "ingredients": ["2 cups vegetables", "3 cloves garlic", "2 tbsp soy sauce"],
+                "instructions": ["Heat oil in wok", "Add vegetables", "Stir fry for 5-7 minutes"],
+                "tags": ["Vegetarian", "Quick", "Healthy"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Recipe created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid recipe data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Recipe with this title already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/recipes/{id}": {
+      "get": {
+        "tags": ["Recipes"],
+        "summary": "Get recipe by ID",
+        "description": "Retrieve a specific recipe by its ID",
+        "operationId": "getRecipeById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The recipe ID",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recipe retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recipe not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "statusCode": 404,
+                  "message": "Recipe not found",
+                  "timestamp": "2024-01-15T10:30:00.000Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Recipes"],
+        "summary": "Update recipe",
+        "description": "Update an existing recipe by ID",
+        "operationId": "updateRecipe",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The recipe ID",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecipeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recipe updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid recipe data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recipe not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Recipes"],
+        "summary": "Delete recipe",
+        "description": "Delete a recipe by ID",
+        "operationId": "deleteRecipe",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The recipe ID",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recipe deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recipe not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "tags": ["Search"],
+        "summary": "Search recipes",
+        "description": "Search recipes by title, description, or tags",
+        "operationId": "searchRecipes",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query string",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "example": "pasta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeListResponse"
+                },
+                "example": {
+                  "success": true,
+                  "statusCode": 200,
+                  "message": "Found 2 recipe(s)",
+                  "data": [
+                    {
+                      "id": 1,
+                      "title": "Classic Spaghetti Carbonara",
+                      "description": "A traditional Italian pasta dish",
+                      "cookTime": 20,
+                      "servings": 4,
+                      "difficulty": "Easy",
+                      "ingredients": ["400g spaghetti"],
+                      "instructions": ["Bring water to boil"],
+                      "tags": ["Italian", "Pasta"],
+                      "createdAt": "2024-01-15T10:30:00.000Z"
+                    }
+                  ],
+                  "timestamp": "2024-01-15T10:30:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Search query required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Recipe": {
+        "type": "object",
+        "required": ["id", "title", "cookTime", "servings", "ingredients", "instructions"],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique recipe identifier",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "Recipe title",
+            "minLength": 3,
+            "maxLength": 100,
+            "example": "Classic Spaghetti Carbonara"
+          },
+          "description": {
+            "type": "string",
+            "description": "Recipe description",
+            "maxLength": 500,
+            "example": "A traditional Italian pasta dish with creamy sauce made from eggs, cheese, and pancetta"
+          },
+          "cookTime": {
+            "type": "integer",
+            "description": "Cooking time in minutes",
+            "minimum": 1,
+            "maximum": 1440,
+            "example": 20
+          },
+          "servings": {
+            "type": "integer",
+            "description": "Number of servings",
+            "minimum": 1,
+            "maximum": 100,
+            "example": 4
+          },
+          "difficulty": {
+            "type": "string",
+            "description": "Difficulty level",
+            "enum": ["Easy", "Medium", "Hard"],
+            "example": "Easy"
+          },
+          "ingredients": {
+            "type": "array",
+            "description": "List of ingredients",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "example": [
+              "400g spaghetti",
+              "200g pancetta or guanciale, diced",
+              "4 large eggs",
+              "100g Pecorino Romano cheese, grated"
+            ]
+          },
+          "instructions": {
+            "type": "array",
+            "description": "Step-by-step cooking instructions",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "example": [
+              "Bring a large pot of salted water to boil",
+              "Cook spaghetti until al dente",
+              "Fry pancetta until crispy"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "description": "Recipe tags/categories",
+            "items": {
+              "type": "string"
+            },
+            "example": ["Italian", "Pasta", "Quick", "Classic"]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Recipe creation timestamp",
+            "example": "2024-01-15T10:30:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Recipe last update timestamp",
+            "example": "2024-01-15T10:30:00.000Z"
+          }
+        }
+      },
+      "RecipeInput": {
+        "type": "object",
+        "required": ["title", "cookTime", "servings", "ingredients", "instructions"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Recipe title",
+            "minLength": 3,
+            "maxLength": 100,
+            "example": "Vegetable Stir Fry"
+          },
+          "description": {
+            "type": "string",
+            "description": "Recipe description",
+            "maxLength": 500,
+            "example": "Quick and healthy vegetable stir fry"
+          },
+          "cookTime": {
+            "type": "integer",
+            "description": "Cooking time in minutes",
+            "minimum": 1,
+            "maximum": 1440,
+            "example": 15
+          },
+          "servings": {
+            "type": "integer",
+            "description": "Number of servings",
+            "minimum": 1,
+            "maximum": 100,
+            "example": 2
+          },
+          "difficulty": {
+            "type": "string",
+            "description": "Difficulty level",
+            "enum": ["Easy", "Medium", "Hard"],
+            "example": "Easy"
+          },
+          "ingredients": {
+            "type": "array",
+            "description": "List of ingredients",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "example": ["2 cups mixed vegetables", "3 cloves garlic", "2 tbsp soy sauce"]
+          },
+          "instructions": {
+            "type": "array",
+            "description": "Step-by-step cooking instructions",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "example": ["Heat oil in wok", "Add vegetables", "Stir fry for 5-7 minutes"]
+          },
+          "tags": {
+            "type": "array",
+            "description": "Recipe tags/categories",
+            "items": {
+              "type": "string"
+            },
+            "example": ["Vegetarian", "Quick", "Healthy"]
+          }
+        }
+      },
+      "RecipeResponse": {
+        "type": "object",
+        "required": ["success", "statusCode", "message", "data"],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "example": "Recipe retrieved successfully"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Recipe"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00.000Z"
+          }
+        }
+      },
+      "RecipeListResponse": {
+        "type": "object",
+        "required": ["success", "statusCode", "message", "data"],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "example": 200
+          },
+          "message": {
+            "type": "string",
+            "example": "Recipes retrieved successfully"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Recipe"
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00.000Z"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["success", "statusCode", "message"],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "statusCode": {
+            "type": "integer",
+            "example": 404
+          },
+          "message": {
+            "type": "string",
+            "example": "Recipe not found"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00.000Z"
+          }
+        }
+      },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "required": ["success", "statusCode", "message", "errors"],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "statusCode": {
+            "type": "integer",
+            "example": 400
+          },
+          "message": {
+            "type": "string",
+            "example": "Invalid recipe data"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Title must be between 3 and 100 characters",
+              "Ingredients must be a non-empty array"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00.000Z"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Recipes",
+      "description": "Recipe CRUD operations"
+    },
+    {
+      "name": "Search",
+      "description": "Recipe search operations"
+    }
+  ]
+}

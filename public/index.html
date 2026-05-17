@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeShare - Share Your Favorite Recipes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">🍳 RecipeShare</h1>
+        <p class="tagline">Discover & Share Amazing Recipes</p>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <button class="nav-btn active" data-view="browse">Browse Recipes</button>
+      <button class="nav-btn" data-view="add">Add Recipe</button>
+      <input type="text" id="search-input" class="search-box" placeholder="Search recipes...">
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Browse View -->
+      <section id="browse-view" class="view active">
+        <div id="recipes-grid" class="recipes-grid">
+          <!-- Recipes will be loaded here -->
+        </div>
+        <div id="empty-state" class="empty-state" style="display: none;">
+          <p>No recipes found. Start by adding your first recipe!</p>
+        </div>
+      </section>
+
+      <!-- Add Recipe View -->
+      <section id="add-view" class="view">
+        <div class="form-container">
+          <h2>Add New Recipe</h2>
+          <form id="recipe-form" class="recipe-form">
+            <div class="form-group">
+              <label for="title">Recipe Title *</label>
+              <input type="text" id="title" name="title" required>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cooktime">Cook Time (minutes) *</label>
+                <input type="number" id="cooktime" name="cookTime" min="1" required>
+              </div>
+              <div class="form-group">
+                <label for="servings">Servings *</label>
+                <input type="number" id="servings" name="servings" min="1" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="difficulty">Difficulty Level</label>
+              <select id="difficulty" name="difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ingredients">Ingredients (one per line) *</label>
+              <textarea id="ingredients" name="ingredients" rows="5" placeholder="2 cups flour&#10;1 cup sugar&#10;..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="instructions">Instructions (one per line) *</label>
+              <textarea id="instructions" name="instructions" rows="5" placeholder="Preheat oven...&#10;Mix ingredients..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="tags">Tags (comma-separated)</label>
+              <input type="text" id="tags" name="tags" placeholder="vegetarian, gluten-free, quick">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Recipe</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

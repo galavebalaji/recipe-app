@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "title": "Classic Spaghetti Carbonara",
+    "description": "A traditional Italian pasta dish with creamy sauce made from eggs, cheese, and pancetta.",
+    "cookTime": 20,
+    "servings": 4,
+    "difficulty": "Easy",
+    "ingredients": [
+      "400g spaghetti",
+      "200g pancetta or guanciale, diced",
+      "4 large eggs",
+      "100g Pecorino Romano cheese, grated",
+      "Black pepper to taste",
+      "Salt for pasta water"
+    ],
+    "instructions": [
+      "Bring a large pot of salted water to boil and cook spaghetti until al dente",
+      "While pasta cooks, fry pancetta in a large pan until crispy",
+      "In a bowl, whisk together eggs, cheese, and generous black pepper",
+      "Drain pasta, reserving 1 cup of pasta water",
+      "Add hot pasta to pancetta pan off heat, then add egg mixture",
+      "Toss quickly, adding pasta water as needed to create creamy sauce",
+      "Serve immediately with extra cheese and pepper"
+    ],
+    "tags": [
+      "Italian",
+      "Pasta",
+      "Quick",
+      "Classic"
+    ],
+    "createdAt": "2024-01-15T10:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Homemade Margherita Pizza",
+    "description": "A simple yet delicious pizza with fresh basil, mozzarella, and tomato sauce.",
+    "cookTime": 30,
+    "servings": 2,
+    "difficulty": "Medium",
+    "ingredients": [
+      "500g all-purpose flour",
+      "325ml warm water",
+      "10g salt",
+      "5g instant yeast",
+      "15ml olive oil",
+      "400g canned tomatoes",
+      "250g fresh mozzarella",
+      "Fresh basil leaves",
+      "Extra virgin olive oil"
+    ],
+    "instructions": [
+      "Mix flour, yeast, and salt in a large bowl",
+      "Add warm water and olive oil, mix until dough forms",
+      "Knead for 10 minutes until smooth and elastic",
+      "Let dough rise for 1-2 hours until doubled",
+      "Preheat oven to 250°C (480°F)",
+      "Divide dough in half, shape into pizza bases",
+      "Spread tomato sauce on bases, top with mozzarella",
+      "Bake for 12-15 minutes until crust is golden",
+      "Top with fresh basil and drizzle with olive oil"
+    ],
+    "tags": [
+      "Italian",
+      "Vegetarian",
+      "Pizza",
+      "Homemade"
+    ],
+    "createdAt": "2024-01-14T14:45:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Thai Green Curry",
+    "description": "A fragrant and spicy Thai curry with vegetables and coconut milk.",
+    "cookTime": 25,
+    "servings": 4,
+    "difficulty": "Medium",
+    "ingredients": [
+      "2 tablespoons green curry paste",
+      "400ml coconut milk",
+      "400g chicken breast, sliced",
+      "100g green beans",
+      "100g bell peppers",
+      "3 Thai basil leaves",
+      "2 tablespoons fish sauce",
+      "1 tablespoon palm sugar",
+      "2 lime leaves"
+    ],
+    "instructions": [
+      "Heat 1/4 cup coconut milk in a pan over medium-high heat",
+      "Add curry paste and cook for 2-3 minutes until fragrant",
+      "Add remaining coconut milk and bring to simmer",
+      "Add chicken and cook for 5-7 minutes",
+      "Add vegetables and cook for 5 minutes",
+      "Season with fish sauce and sugar",
+      "Add basil and lime leaves",
+      "Simmer for another 2-3 minutes and serve"
+    ],
+    "tags": [
+      "Thai",
+      "Curry",
+      "Quick",
+      "Asian"
+    ],
+    "createdAt": "2024-01-13T18:20:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "baa",
+    "description": "aabana",
+    "cookTime": 6,
+    "servings": 2,
+    "difficulty": "Medium",
+    "ingredients": [
+      "feeefef"
+    ],
+    "instructions": [
+      "feewfefe"
+    ],
+    "tags": [
+      "efew"
+    ],
+    "createdAt": "2026-05-16T14:51:56.592Z"
+  }
+]
